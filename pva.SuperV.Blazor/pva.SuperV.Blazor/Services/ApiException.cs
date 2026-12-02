@@ -12,7 +12,7 @@ namespace pva.SuperV.Blazor.Services
         {
         }
 
-        public ApiException(Exception e) : base("API error", e)
+        public ApiException(Exception e) : base(e.Message)
         {
         }
 
