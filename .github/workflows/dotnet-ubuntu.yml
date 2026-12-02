@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7.0.1
   
     - name: Configure git
       run: |
@@ -23,7 +23,7 @@ jobs:
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6.1.0
       with:
         dotnet-version: 10.0.x
 
@@ -47,7 +47,7 @@ jobs:
 
     - name: Generate code coverage summary report
       if: github.ref == 'refs/heads/master'
-      uses: danielpalme/ReportGenerator-GitHub-Action@5.4.4
+      uses: danielpalme/ReportGenerator-GitHub-Action@5.6.1
       with:
         verbosity: Info
         reports: './coverage/*/coverage.cobertura.xml'
