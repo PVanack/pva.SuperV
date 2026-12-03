@@ -12,7 +12,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="TDengine.Connector" Version="3.1.10" />
+    <PackageReference Include="TDengine.Connector" Version="3.2.1" />
   </ItemGroup>
 
   <Target Name="copyDLLDependency" BeforeTargets="BeforeBuild">

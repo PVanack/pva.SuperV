@@ -12,7 +12,7 @@ namespace pva.SuperV.TestContainers
 
         private static void WaitForPort(int port)
         {
-            const int MaxWaitIndex = 50;
+            const int MaxWaitIndex = 100;
             IPGlobalProperties ipGlobalProperties = IPGlobalProperties.GetIPGlobalProperties();
             int index = 0;
             while (index < MaxWaitIndex && ipGlobalProperties.GetActiveTcpConnections().Any(pr => pr.LocalEndPoint.Port == port && pr.State == TcpState.Established))
@@ -32,7 +32,7 @@ namespace pva.SuperV.TestContainers
             {
                 Console.WriteLine("Starting TD engine container");
                 WaitForPort(6030);
-                tdEngineContainer = new ContainerBuilder("tdengine/tsdb:3.4.0.2")
+                tdEngineContainer = new ContainerBuilder("tdengine/tsdb:3.4.4.2")
                     .WithPortBinding(6030)
                     .WithPortBinding(6031)
                     .WithPortBinding(6032)
