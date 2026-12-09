@@ -34,11 +34,11 @@
 				Create project
 			</MudButton>
 			<MudFileUpload T="IBrowserFile" Accept=".prj" FilesChanged="LoadProjectFromDefinition">
-				<ActivatorContent>
+				<CustomContent>
 					<MudButton Color="Color.Primary" StartIcon="@Icons.Material.Filled.FileOpen">
-						Load project"
+						Load project
 					</MudButton>
-				</ActivatorContent>
+				</CustomContent>
 			</MudFileUpload>
 		</MudButtonGroup>
 		<MudButtonGroup Color="Color.Primary" Size="Size.Small" Variant="Variant.Outlined">
@@ -54,12 +54,12 @@
 				Save project instances
 			</MudButton>
 			<MudFileUpload T="IBrowserFile" Accept=".snp" FilesChanged="@((e) => LoadProjectInstancesFromFile(e, SelectedItem!))">
-				<ActivatorContent>
+				<CustomContent>
 					<MudButton StartIcon="@Icons.Material.Filled.FileOpen"
 							   hidden="@(SelectedItem == null || !SelectedItem.Runnable)">
 						Load project instances
 					</MudButton>
-				</ActivatorContent>
+				</CustomContent>
 			</MudFileUpload>
 			<MudButton StartIcon="@Icons.Material.Filled.MiscellaneousServices"
 					   hidden="@(SelectedItem == null || SelectedItem.Runnable)" OnClick="@((e)=> BuildWipProject(SelectedItem!.Id))">

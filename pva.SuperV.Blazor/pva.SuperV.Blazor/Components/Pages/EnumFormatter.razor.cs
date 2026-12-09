@@ -39,13 +39,15 @@ public partial class EnumFormatter
         // Needs to be there to allow in line editing
     }
 
-    private void CommittedItemChanges(EnumValue item)
+    private async Task<DataGridEditFormAction> CommittedItemChanged(EnumValue item)
     {
         if (editedEnumFieldFormatter!.EnumValues.Any(enumValue => enumValue != item && enumValue.Value == item.Value))
         {
             Snackbar.Clear();
             Snackbar.Configuration.PositionClass = Defaults.Classes.Position.BottomCenter;
             Snackbar.Add($"Value {item.Value} already exists.", Severity.Error);
+            return DataGridEditFormAction.KeepOpen;
         }
+        return DataGridEditFormAction.Close;
     }
 }

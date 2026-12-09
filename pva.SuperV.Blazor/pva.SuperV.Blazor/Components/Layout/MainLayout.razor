@@ -5,15 +5,35 @@
 <MudDialogProvider />
 <MudSnackbarProvider />
 <MudLayout>
-	<MudAppBar>
-		<MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => ToggleDrawer())" />
-		<MudText Typo="Typo.h6">pva.SuperV</MudText>
-	</MudAppBar>
-	<MudDrawer Variant="@DrawerVariant.Persistent" @bind-Open="@drawerOpen">
-		<NavMenu />
-	</MudDrawer>
-	<MudMainContent>
-		<MudBreadcrumbs @ref="BreadcrumbsComponent" Items="State.Breadcrumbs" Separator=">"></MudBreadcrumbs>
-		@Body
-	</MudMainContent>
+    <MudAppBar>
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => ToggleDrawer())" />
+        <MudText Typo="Typo.h6">pva.SuperV</MudText>
+    </MudAppBar>
+    <MudDrawer Variant="@DrawerVariant.Persistent" @bind-Open="@drawerOpen">
+        <NavMenu />
+    </MudDrawer>
+    <MudMainContent>
+        <MudBreadcrumbs @ref="BreadcrumbsComponent" Items="State.Breadcrumbs" Separator=">"></MudBreadcrumbs>
+        <ErrorBoundary @ref="_errorBoundary">
+            <ChildContent>
+                @Body
+            </ChildContent>
+            <ErrorContent Context="ex">
+                <MudAlert Severity="Severity.Error" Class="mb-4">
+                    @ex.Message
+                </MudAlert>
+                <MudContainer Class="justify-content-center">
+                    <MudButton allVariant="Variant.Filled" Color="Color.Primary" OnClick="Recover">
+                        Try Again
+                    </MudButton>
+                </MudContainer>
+            </ErrorContent>
+        </ErrorBoundary>
+    </MudMainContent>
 </MudLayout>
+
+@code {
+    private ErrorBoundary? _errorBoundary;
+
+    private void Recover() => _errorBoundary?.Recover();
+}
