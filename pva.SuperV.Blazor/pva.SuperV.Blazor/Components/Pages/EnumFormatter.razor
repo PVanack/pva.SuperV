@@ -5,7 +5,7 @@
 	<MudText Align="Align.Center" Typo="Typo.subtitle1"></MudText>
 	<MudDataGrid T="EnumValue" Items="@editedEnumFieldFormatter?.EnumValues" Bordered="true" Dense="true" ReadOnly="false"
 				 EditMode="DataGridEditMode.Cell" EditTrigger="DataGridEditTrigger.OnRowClick"
-				 StartedEditingItem="@StartedEditingItem" CanceledEditingItem="@CanceledEditingItem" CommittedItemChanges="@CommittedItemChanges">
+				 StartedEditingItem="@StartedEditingItem" CanceledEditingItem="@CanceledEditingItem" CommittedItemChanges="@CommittedItemChanged">
 		<Columns>
 			<PropertyColumn Property="x => x.Value" Title="Value"/>
 			<PropertyColumn Property="x => x.StringValue" Title="String" />

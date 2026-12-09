@@ -69,9 +69,10 @@ namespace pva.SuperV.Blazor.Components.Pages
             // Needs to be there to allow in line editing
         }
 
-        private static void CommittedItemChanges(HistorizedField _)
+        private static async Task<DataGridEditFormAction> CommittedItemChanges(HistorizedField _)
         {
             // Needs to be there to allow in line editing
+            return DataGridEditFormAction.Close;
         }
     }
 }
